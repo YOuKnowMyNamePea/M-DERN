@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MÖDERN COFFEE - สัมผัสรสชาติกาแฟสไตล์มินิมอล</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            50: '#fdfbf7',
+                            100: '#f6f0e5',
+                            200: '#e8dcbe',
+                            300: '#d5be91',
+                            400: '#bf9d66',
+                            500: '#aa7c45',
+                            600: '#8c6034',
+                            700: '#6d4527',
+                            800: '#4d2e1b',
+                            900: '#2d180f',
+                            950: '#1b0d09',
+                        },
+                    },
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Styles for premium feel */
+        .glassmorphism {
+            background: rgba(253, 251, 247, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(27, 13, 9, 0.6), rgba(27, 13, 9, 0.85)), url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+        }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</head>
+<body class="bg-coffee-50 text-coffee-950 font-sans antialiased overflow-x-hidden">
+
+    <!-- HEADER & NAVIGATION -->
+    <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 glassmorphism border-b border-coffee-200/20" id="main-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-2xl font-bold tracking-widest text-coffee-900 flex items-center gap-2">
+                        <span class="p-2 bg-coffee-800 text-coffee-100 rounded-lg"><i class="fa-solid fa-mug-hot"></i></span>
+                        MÖDERN
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-coffee-900 hover:text-coffee-600 px-3 py-2 text-sm font-medium transition-colors">หน้าแรก</a>
+                    <a href="#about" class="text-coffee-700 hover:text-coffee-900 px-3 py-2 text-sm font-medium transition-colors">เรื่องราวของเรา</a>
+                    <a href="#menu" class="text-coffee-700 hover:text-coffee-900 px-3 py-2 text-sm font-medium transition-colors">เมนูแนะนำ</a>
+                    <a href="#contact" class="text-coffee-700 hover:text-coffee-900 px-3 py-2 text-sm font-medium transition-colors">ติดต่อเรา</a>
+                </nav>
+
+                <!-- Right Action Buttons -->
+                <div class="flex items-center gap-4">
+                    <!-- Cart Trigger Button -->
+                    <button id="cart-btn" class="relative p-2.5 text-coffee-900 hover:text-coffee-600 transition-colors focus:outline-none" aria-label="ดูตะกร้าสินค้า">
+                        <i class="fa-solid fa-bag-shopping text-2xl"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-coffee-600 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full font-bold shadow-md hidden">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2 text-coffee-900 focus:outline-none" aria-label="เปิดเมนู">
+                        <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Drawer) -->
+        <div class="hidden md:hidden bg-coffee-50 border-t border-coffee-200/50 px-4 pt-2 pb-6 space-y-2 transition-all duration-300" id="mobile-menu">
+            <a href="#" class="block px-4 py-2.5 rounded-lg text-base font-medium text-coffee-900 hover:bg-coffee-100 transition-colors">หน้าแรก</a>
+            <a href="#about" class="block px-4 py-2.5 rounded-lg text-base font-medium text-coffee-700 hover:bg-coffee-100 transition-colors">เรื่องราวของเรา</a>
+            <a href="#menu" class="block px-4 py-2.5 rounded-lg text-base font-medium text-coffee-700 hover:bg-coffee-100 transition-colors">เมนูแนะนำ</a>
+            <a href="#contact" class="block px-4 py-2.5 rounded-lg text-base font-medium text-coffee-700 hover:bg-coffee-100 transition-colors">ติดต่อเรา</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-bg min-h-screen flex items-center justify-center pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-coffee-50 z-10 py-12">
+            <span class="inline-block px-4 py-1.5 bg-coffee-800/80 text-coffee-300 rounded-full text-xs sm:text-sm font-medium tracking-wider uppercase mb-6 border border-coffee-700/50">
+                Specialty Coffee & Cozy Vibe
+            </span>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+                เสิร์ฟความละมุนในทุกแก้ว <br class="hidden sm:inline">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-coffee-300 via-coffee-200 to-coffee-400">ที่คุณตกหลุมรัก</span>
+            </h1>
+            <p class="max-w-xl mx-auto text-base sm:text-lg md:text-xl text-coffee-200 font-light mb-10 leading-relaxed">
+                เราคัดสรรเมล็ดกาแฟสายพันธุ์พิเศษจากแหล่งปลูกที่ยั่งยืน นำมาคั่วด้วยความใส่ใจ เพื่อส่งมอบรสชาติที่ดีที่สุดในทุก ๆ เช้าของคุณ
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#menu" class="w-full sm:w-auto px-8 py-4 bg-coffee-400 hover:bg-coffee-500 text-coffee-950 font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 text-center transform hover:-translate-y-0.5">
+                    สั่งซื้อเครื่องดื่ม
+                </a>
+                <a href="#about" class="w-full sm:w-auto px-8 py-4 bg-transparent border-2 border-coffee-200/50 hover:bg-coffee-100/10 text-coffee-100 font-semibold rounded-full transition-all duration-300 text-center">
+                    เรื่องราวของเรา
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUE PROPOSITION (HIGHLIGHTS) -->
+    <section class="py-16 bg-white border-y border-coffee-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <!-- Feature 1 -->
+                <div class="p-6 transition-all duration-300 hover:transform hover:-translate-y-1">
+                    <div class="w-16 h-16 mx-auto bg-coffee-100 text-coffee-700 rounded-2xl flex items-center justify-center mb-5 text-2xl">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-coffee-900 mb-2">เมล็ดกาแฟเกรดพรีเมียม</h3>
+                    <p class="text-sm text-coffee-600 leading-relaxed">
+                        เราใช้เฉพาะเมล็ดกาแฟแบบ Single Origin และ Blend เกรดพิเศษที่ผ่านกรรมวิธีการเพาะปลูกแบบออร์แกนิก
+                    </p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="p-6 transition-all duration-300 hover:transform hover:-translate-y-1">
+                    <div class="w-16 h-16 mx-auto bg-coffee-100 text-coffee-700 rounded-2xl flex items-center justify-center mb-5 text-2xl">
+                        <i class="fa-solid fa-fire-flame-curved"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-coffee-900 mb-2">พิถีพิถันในการคั่ว</h3>
+                    <p class="text-sm text-coffee-600 leading-relaxed">
+                        ควบคุมขั้นตอนการคั่วด้วยนักคั่วกาแฟผู้เชี่ยวชาญ เพื่อให้ได้มิติของรสชาติที่ครบถ้วนและดึงเอกลักษณ์เฉพาะตัวออกมาได้ดีที่สุด
+                    </p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="p-6 transition-all duration-300 hover:transform hover:-translate-y-1">
+                    <div class="w-16 h-16 mx-auto bg-coffee-100 text-coffee-700 rounded-2xl flex items-center justify-center mb-5 text-2xl">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-coffee-900 mb-2">บรรยากาศแบบมินิมอล</h3>
+                    <p class="text-sm text-coffee-600 leading-relaxed">
+                        ออกแบบร้านในสไตล์โมเดิร์นคลีน ๆ เพื่อให้คุณได้พักผ่อน ทำงาน หรือสนทนาท่ามกลางกลิ่นหอมอบอวลของกาแฟ
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-24 bg-coffee-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <!-- Image Side -->
+                <div class="relative">
+                    <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl relative z-10">
+                        <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=80&w=800" alt="เมล็ดกาแฟและเครื่องคั่วกาแฟ" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 w-48 h-48 bg-coffee-200 rounded-3xl -z-0 opacity-50 hidden sm:block"></div>
+                    <div class="absolute -top-6 -left-6 w-32 h-32 bg-coffee-400 rounded-full -z-0 opacity-30 blur-2xl"></div>
+                </div>
+
+                <!-- Text Side -->
+                <div class="space-y-6">
+                    <span class="text-sm font-semibold tracking-wider text-coffee-500 uppercase">Our Philosophy</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-coffee-900 leading-tight">
+                        จุดเริ่มต้นของกาแฟที่ใส่ใจสิ่งแวดล้อมและเกษตรกร
+                    </h2>
+                    <p class="text-coffee-700 leading-relaxed">
+                        ที่ <strong>MÖDERN COFFEE</strong> เราไม่เพียงแต่มุ่งเน้นการชงกาแฟที่อร่อยที่สุดเท่านั้น แต่เรายังสร้างความสัมพันธ์ที่ดีกับไร่กาแฟท้องถิ่น เพื่อให้มั่นใจว่าเกษตรกรได้รับค่าตอบแทนที่เป็นธรรม และใช้กรรมวิธีการเพาะปลูกที่เป็นมิตรต่อผืนป่า
+                    </p>
+                    <p class="text-coffee-700 leading-relaxed">
+                        แก้วกาแฟทุกใบที่เราเสิร์ฟผลิตจากวัสดุที่ย่อยสลายได้ง่าย และเรายินดีต้อนรับลูกค้าที่นำแก้วส่วนตัวมาใช้ด้วยส่วนลดพิเศษ เพื่อร่วมสร้างสังคมสีเขียวและดื่มด่ำกับธรรมชาติอย่างยั่งยืนไปพร้อม ๆ กัน
+                    </p>
+                    
+                    <div class="pt-4 grid grid-cols-2 gap-6 border-t border-coffee-200">
+                        <div>
+                            <span class="block text-3xl font-bold text-coffee-800">100%</span>
+                            <span class="text-xs text-coffee-600 uppercase font-medium tracking-wide">Organic Specialty Beans</span>
+                        </div>
+                        <div>
+                            <span class="block text-3xl font-bold text-coffee-800">0%</span>
+                            <span class="text-xs text-coffee-600 uppercase font-medium tracking-wide">Single-use Plastic Cups</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION WITH INTERACTIVE FILTER & CART -->
+    <section id="menu" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-sm font-semibold tracking-wider text-coffee-500 uppercase">Premium Selection</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-coffee-900 mt-2">เมนูซิกเนเจอร์ยอดนิยม</h2>
+                <p class="text-coffee-600 mt-4">เลือกชิมเมนูแก้วโปรดของคุณที่มีให้เลือกสรรอย่างหลากหลาย ทั้งกาแฟสูตรเฉพาะ คราฟต์โซดา และเบเกอรี่โฮมเมดคั่วสดใหม่</p>
+            </div>
+
+            <!-- Menu Filter Categories -->
+            <div class="flex justify-center mb-12">
+                <div class="inline-flex p-1.5 bg-coffee-100 rounded-2xl gap-1 overflow-x-auto no-scrollbar max-w-full">
+                    <button onclick="filterMenu('all')" id="btn-all" class="menu-tab-btn px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 whitespace-nowrap bg-coffee-800 text-coffee-50 shadow-sm">
+                        ทั้งหมด
+                    </button>
+                    <button onclick="filterMenu('coffee')" id="btn-coffee" class="menu-tab-btn px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 whitespace-nowrap text-coffee-700 hover:text-coffee-900">
+                        กาแฟ (Coffee)
+                    </button>
+                    <button onclick="filterMenu('non-coffee')" id="btn-non-coffee" class="menu-tab-btn px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 whitespace-nowrap text-coffee-700 hover:text-coffee-900">
+                        เครื่องดื่มอื่น ๆ (Non-Coffee)
+                    </button>
+                    <button onclick="filterMenu('bakery')" id="btn-bakery" class="menu-tab-btn px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 whitespace-nowrap text-coffee-700 hover:text-coffee-900">
+                        เบเกอรี่ (Bakery)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="menu-items-container">
+                <!-- Items will be generated here by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMOTION / CALLOUT BANNER -->
+    <section class="bg-coffee-900 py-20 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-coffee-800 rounded-full mix-blend-multiply filter blur-3xl opacity-30 -mr-20 -mt-20"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-coffee-950 rounded-full mix-blend-multiply filter blur-3xl opacity-50 -ml-20 -mb-20"></div>
+        
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-coffee-100 mb-6 leading-tight">
+                พกแก้วของคุณมาเอง <br class="sm:hidden"> รับส่วนลดทันที 10 บาท!
+            </h2>
+            <p class="text-coffee-300 max-w-xl mx-auto text-base sm:text-lg font-light mb-8">
+                มาร่วมเป็นส่วนหนึ่งในการลดขยะพลาสติกเพื่อโลกของเรา เพียงแสดงแก้วส่วนตัวกับบาริสต้าที่หน้าเคาน์เตอร์ก่อนสั่งซื้อ
+            </p>
+            <div class="inline-flex items-center gap-3 bg-coffee-850 border border-coffee-700 px-6 py-3 rounded-full text-coffee-200">
+                <i class="fa-solid fa-leaf text-coffee-400"></i>
+                <span class="text-sm font-medium">แคมเปญรักษ์โลก เริ่มตั้งแต่วันนี้ยาวไปตลอดทั้งปี</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & HOURS SECTION -->
+    <section id="contact" class="py-24 bg-coffee-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Left Side: Contact details & Hours -->
+                <div class="space-y-8">
+                    <div>
+                        <span class="text-sm font-semibold tracking-wider text-coffee-500 uppercase">Contact & Location</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-coffee-900 mt-2">แวะมาลิ้มลองรสชาติได้ทุกวัน</h2>
+                    </div>
+
+                    <!-- Hours Card -->
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-coffee-100 space-y-4">
+                        <h3 class="text-lg font-bold text-coffee-950 flex items-center gap-2">
+                            <i class="fa-solid fa-clock text-coffee-500"></i> เวลาเปิดให้บริการ
+                        </h3>
+                        <div class="grid grid-cols-2 gap-4 text-sm text-coffee-700">
+                            <div>วันจันทร์ - วันศุกร์:</div>
+                            <div class="font-semibold text-right text-coffee-900">07:00 น. - 17:00 น.</div>
+                            <div>วันเสาร์ - วันอาทิตย์:</div>
+                            <div class="font-semibold text-right text-coffee-900">08:00 น. - 18:00 น.</div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Details -->
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 bg-white text-coffee-600 rounded-xl shadow-sm border border-coffee-100 flex-shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-coffee-900 text-sm">ที่ตั้งร้าน</h4>
+                                <p class="text-sm text-coffee-600 mt-1">123 ถนนสุขุมวิท, แขวงคลองเตย, เขตคลองเตย, กรุงเทพฯ 10110</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 bg-white text-coffee-600 rounded-xl shadow-sm border border-coffee-100 flex-shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-coffee-900 text-sm">เบอร์โทรศัพท์ติดต่อ</h4>
+                                <p class="text-sm text-coffee-600 mt-1">02-123-4567, 089-999-9999</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 bg-white text-coffee-600 rounded-xl shadow-sm border border-coffee-100 flex-shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-coffee-900 text-sm">อีเมล</h4>
+                                <p class="text-sm text-coffee-600 mt-1">hello@moderncoffee.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Interactive Form -->
+                <div class="bg-white p-8 sm:p-10 rounded-3xl shadow-md border border-coffee-100">
+                    <h3 class="text-xl font-bold text-coffee-950 mb-2">ส่งข้อความหาเรา</h3>
+                    <p class="text-sm text-coffee-600 mb-6">หากมีข้อเสนอแนะ ข้อสงสัยเกี่ยวกับการบริการ หรือสนใจสั่งจัดแคเทอริ่งเบรก กรุณากรอกแบบฟอร์มด้านล่าง</p>
+                    
+                    <form id="contact-form" class="space-y-5" onsubmit="handleContactSubmit(event)">
+                        <div>
+                            <label class="block text-xs font-semibold text-coffee-700 uppercase mb-2">ชื่อของคุณ</label>
+                            <input type="text" required class="w-full px-4 py-3 bg-coffee-50 border border-coffee-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-coffee-400 focus:bg-white text-sm transition-all" placeholder="กรอกชื่อและนามสกุล">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-coffee-700 uppercase mb-2">อีเมลติดต่อ</label>
+                            <input type="email" required class="w-full px-4 py-3 bg-coffee-50 border border-coffee-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-coffee-400 focus:bg-white text-sm transition-all" placeholder="example@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-coffee-700 uppercase mb-2">รายละเอียดข้อความ</label>
+                            <textarea rows="4" required class="w-full px-4 py-3 bg-coffee-50 border border-coffee-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-coffee-400 focus:bg-white text-sm transition-all resize-none" placeholder="พิมพ์ข้อความของคุณที่นี่..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-coffee-800 hover:bg-coffee-900 text-coffee-100 font-semibold rounded-xl shadow-md hover:shadow-lg transition-all duration-300 text-sm">
+                            ส่งข้อความติดต่อ
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-coffee-950 text-coffee-300 py-16 border-t border-coffee-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+                <!-- Branding and bio -->
+                <div class="space-y-4 md:col-span-2">
+                    <div class="text-2xl font-bold tracking-widest text-coffee-100 flex items-center gap-2">
+                        <span class="p-2 bg-coffee-800 text-coffee-100 rounded-lg"><i class="fa-solid fa-mug-hot"></i></span>
+                        MÖDERN
+                    </div>
+                    <p class="text-sm text-coffee-400 max-w-sm leading-relaxed">
+                        คาเฟ่ที่มุ่งมั่นเสิร์ฟรสชาติแห่งความสุขสไตล์มินิมอล ใส่ใจสิ่งแวดล้อม และยึดมั่นในการค้าที่เป็นธรรมเพื่อคุณภาพชีวิตของเกษตรกรไทย
+                    </p>
+                    <div class="flex gap-4 pt-2">
+                        <a href="#" class="w-10 h-10 rounded-full bg-coffee-900 hover:bg-coffee-800 text-coffee-200 flex items-center justify-center transition-colors" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-coffee-900 hover:bg-coffee-800 text-coffee-200 flex items-center justify-center transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-coffee-900 hover:bg-coffee-800 text-coffee-200 flex items-center justify-center transition-colors" aria-label="Line"><i class="fa-brands fa-line text-lg"></i></a>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div>
+                    <h3 class="text-coffee-100 font-bold text-sm uppercase tracking-wider mb-4">ลิงก์เมนู</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-coffee-100 transition-colors">หน้าแรก</a></li>
+                        <li><a href="#about" class="hover:text-coffee-100 transition-colors">เรื่องราวของเรา</a></li>
+                        <li><a href="#menu" class="hover:text-coffee-100 transition-colors">เมนูของเรา</a></li>
+                        <li><a href="#contact" class="hover:text-coffee-100 transition-colors">ติดต่อเรา</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter / Sign up -->
+                <div>
+                    <h3 class="text-coffee-100 font-bold text-sm uppercase tracking-wider mb-4">ข่าวสารและส่วนลด</h3>
+                    <p class="text-xs text-coffee-450 mb-4 leading-relaxed">ลงทะเบียนอีเมลเพื่อรับสิทธิพิเศษ ข่าวสารการคั่วเมล็ดกาแฟใหม่ และสูตรเครื่องดื่มพิเศษก่อนใคร</p>
+                    <form onsubmit="handleSubscribeSubmit(event)" class="flex flex-col sm:flex-row gap-2">
+                        <input type="email" required placeholder="อีเมลของคุณ" class="w-full px-4 py-2 bg-coffee-900 border border-coffee-800 text-sm rounded-lg text-coffee-100 placeholder-coffee-500 focus:outline-none focus:ring-1 focus:ring-coffee-400">
+                        <button type="submit" class="px-4 py-2 bg-coffee-600 hover:bg-coffee-700 text-coffee-100 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap">
+                            สมัคร
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer Bottom (Updated with Creators' Names) -->
+            <div class="border-t border-coffee-900 mt-12 pt-8 text-center text-xs text-coffee-500 space-y-2">
+                <p>&copy; 2026 MÖDERN COFFEE. สงวนลิขสิทธิ์ทั้งหมด ออกแบบและพัฒนาเพื่อส่งมอบรสชาติที่ดีที่สุด</p>
+                <p class="text-coffee-600 hover:text-coffee-400 transition-colors duration-300">
+                    <span class="font-medium">ผู้จัดทำ:</span> นายภูมิภัทร สมานสวน & นายศุภวิชญ์ อัมฤดี
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SIDE-CART PANEL -->
+    <div id="cart-drawer" class="fixed inset-y-0 right-0 w-full max-w-md bg-coffee-50 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out border-l border-coffee-200 flex flex-col">
+        <!-- Cart Header -->
+        <div class="p-6 border-b border-coffee-200 flex items-center justify-between bg-white">
+            <h3 class="text-lg font-bold text-coffee-950 flex items-center gap-2">
+                <i class="fa-solid fa-bag-shopping text-coffee-700"></i> ตะกร้าสินค้าของคุณ
+            </h3>
+            <button id="close-cart-btn" class="p-2 text-coffee-600 hover:text-coffee-950 focus:outline-none">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items Area -->
+        <div id="cart-items-list" class="flex-1 overflow-y-auto p-6 space-y-4 no-scrollbar">
+            <!-- Dynamically populated cart items or Empty State -->
+        </div>
+
+        <!-- Cart Footer -->
+        <div class="p-6 border-t border-coffee-200 bg-white space-y-4">
+            <div class="flex justify-between items-center text-sm">
+                <span class="text-coffee-600">ราคาสินค้ารวม:</span>
+                <span id="cart-total" class="text-xl font-bold text-coffee-950">0 ฿</span>
+            </div>
+            <div class="flex justify-between items-center text-xs text-coffee-500 pb-2">
+                <span>ภาษีมูลค่าเพิ่ม (7% รวมแล้ว):</span>
+                <span>ฟรีค่าบริการจัดส่งจำลอง</span>
+            </div>
+            <button id="checkout-btn" class="w-full py-4 bg-coffee-800 hover:bg-coffee-900 text-coffee-100 font-semibold rounded-xl shadow-md hover:shadow-lg transition-all duration-300 text-sm flex items-center justify-center gap-2">
+                <i class="fa-regular fa-credit-card"></i> ชำระเงินและจำลองการสั่งซื้อ
+            </button>
+        </div>
+    </div>
+    
+    <!-- Backdrop for Cart and Mobile Menu -->
+    <div id="backdrop" class="fixed inset-0 bg-coffee-950/40 z-45 hidden transition-opacity duration-300"></div>
+
+    <!-- CUSTOM NOTIFICATION POPUPS (No browser alerts allowed) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-coffee-900 text-coffee-100 px-6 py-4 rounded-2xl shadow-xl border border-coffee-800 flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+        <span id="toast-message" class="text-sm font-medium">เพิ่มสินค้าลงตะกร้าแล้ว!</span>
+    </div>
+
+    <!-- ORDER SUCCESS MODAL -->
+    <div id="success-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-coffee-950/60 hidden">
+        <div class="bg-coffee-50 p-8 sm:p-10 rounded-3xl max-w-sm w-full text-center border border-coffee-100 shadow-2xl relative transform scale-95 opacity-0 transition-all duration-300" id="success-modal-box">
+            <div class="w-16 h-16 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="text-xl font-bold text-coffee-950 mb-2">สั่งซื้อจำลองเสร็จสมบูรณ์!</h3>
+            <p class="text-sm text-coffee-600 mb-6 leading-relaxed">ทางเราได้รับคำสั่งซื้อจำลองของคุณเรียบร้อยแล้ว บาริสต้ากำลังเริ่มรังสรรค์เมนูแก้วโปรดเพื่อเตรียมเสิร์ฟอย่างตั้งใจ</p>
+            <button onclick="closeSuccessModal()" class="w-full py-3.5 bg-coffee-800 hover:bg-coffee-900 text-coffee-100 font-semibold rounded-xl text-sm transition-colors">
+                กลับเข้าสู่เว็บไซต์
+            </button>
+        </div>
+    </div>
+
+    <!-- DATA & SCRIPT INTERACTION LOGIC -->
+    <script>
+        // Menu Dataset
+        const MENU_DATA = [
+            {
+                id: 1,
+                name: 'Espresso (เอสเพรสโซ่)',
+                category: 'coffee',
+                price: 75,
+                desc: 'เอสเพรสโซ่ช็อตรสชาติเข้มข้น ดึงกลิ่นหอมของเมล็ดกาแฟ House Blend ออกมาอย่างชัดเจน',
+                img: 'https://images.unsplash.com/photo-1510707577719-5d6dd7f91c6e?auto=format&fit=crop&q=80&w=400'
+            },
+            {
+                id: 2,
+                name: 'Dirty Coffee (เดอร์ตี้ คอฟฟี่)',
+                category: 'coffee',
+                price: 95,
+                desc: 'นมสดเย็นจัดราดทับด้วยดับเบิ้ลช็อตเอสเพรสโซ่ ให้สัมผัสที่นุ่มละมุนและมีมิติสลับอุณหภูมิ',
+                img: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=400'
+            },
+            {
+                id: 3,
+                name: 'Yuzu Cold Brew (ส้มยูสุ โคลด์บริว)',
+                category: 'coffee',
+                price: 110,
+                desc: 'กาแฟสกัดเย็นผสมผสานอย่างลงตัวกับไซรัปส้มยูสุแท้ 100% สดชื่น กระปรี้กระเปร่า',
+                img: 'https://images.unsplash.com/photo-1513530534585-c7b1394c6d51?auto=format&fit=crop&q=80&w=400'
+            },
+            {
+                id: 4,
+                name: 'Premium Matcha Latte (มัทฉะ ลาเต้)',
+                category: 'non-coffee',
+                price: 90,
+                desc: 'ชาเขียวมัทฉะเกรดพิธีการ ส่งตรงจากเกียวโต ประเทศญี่ปุ่น ตีเข้ากับนมสดหอมมันกลมกล่อม',
+                img: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=400'
+            },
+            {
+                id: 5,
+                name: 'Rose Tea Craft Soda (คราฟต์โซดากุหลาบ)',
+                category: 'non-coffee',
+                price: 85,
+                desc: 'ชาดอกกุหลาบออร์แกนิกหมักธรรมชาติ ซ่า สดชื่น และมีกลิ่นหอมฟลอรัลอ่อนๆ เหมาะกับยามบ่าย',
+                img: 'https://images.unsplash.com/photo-1497534446932-c925b458314e?auto=format&fit=crop&q=80&w=400'
+            },
+            {
+                id: 6,
+                name: 'Almond Croissant (ครัวซองต์อัลมอนด์)',
+                category: 'bakery',
+                price: 120,
+                desc: 'ครัวซองต์เนยฝรั่งเศส นวดพับเลเยอร์อย่างพิถีพิถัน โรยหน้าด้วยพรีเมียมอัลมอนด์สไลด์อบกรอบ',
+                img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&q=80&w=400'
+            }
+        ];
+
+        // App State
+        let cart = [];
+
+        // DOM elements
+        const header = document.getElementById('main-header');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const cartBtn = document.getElementById('cart-btn');
+        const closeCartBtn = document.getElementById('close-cart-btn');
+        const cartDrawer = document.getElementById('cart-drawer');
+        const backdrop = document.getElementById('backdrop');
+        const cartCount = document.getElementById('cart-count');
+        const cartItemsList = document.getElementById('cart-items-list');
+        const cartTotal = document.getElementById('cart-total');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const menuContainer = document.getElementById('menu-items-container');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+        const toastIcon = document.getElementById('toast-icon');
+        const successModal = document.getElementById('success-modal');
+        const successModalBox = document.getElementById('success-modal-box');
+
+        // Initial setup
+        window.onload = function() {
+            // Render menu item default
+            renderMenu('all');
+            updateCartUI();
+        };
+
+        // Header Style change on scroll
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md', 'py-1', 'bg-coffee-50/95');
+                header.classList.remove('bg-coffee-50/80');
+            } else {
+                header.classList.remove('shadow-md', 'py-1', 'bg-coffee-50/95');
+                header.classList.add('bg-coffee-50/80');
+            }
+        });
+
+        // Toggle Mobile Menu
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if(mobileMenu.classList.contains('hidden')) {
+                menuIcon.className = 'fa-solid fa-bars text-2xl';
+            } else {
+                menuIcon.className = 'fa-solid fa-xmark text-2xl';
+            }
+        });
+
+        // Close Mobile Menu on navigation
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fa-solid fa-bars text-2xl';
+            });
+        });
+
+        // Cart Drawer Events
+        cartBtn.addEventListener('click', openCart);
+        closeCartBtn.addEventListener('click', closeCart);
+        backdrop.addEventListener('click', () => {
+            closeCart();
+            mobileMenu.classList.add('hidden');
+            menuIcon.className = 'fa-solid fa-bars text-2xl';
+        });
+
+        function openCart() {
+            cartDrawer.classList.remove('translate-x-full');
+            backdrop.classList.remove('hidden');
+            setTimeout(() => backdrop.classList.add('opacity-100'), 10);
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeCart() {
+            cartDrawer.classList.add('translate-x-full');
+            backdrop.classList.remove('opacity-100');
+            setTimeout(() => backdrop.classList.add('hidden'), 300);
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // Render Menu with category filtering
+        function renderMenu(category) {
+            menuContainer.innerHTML = '';
+            
+            const filteredData = category === 'all' 
+                ? MENU_DATA 
+                : MENU_DATA.filter(item => item.category === category);
+
+            filteredData.forEach(item => {
+                const menuCard = document.createElement('div');
+                menuCard.className = 'bg-coffee-50 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-coffee-200/40 transition-all duration-300 flex flex-col group';
+                menuCard.innerHTML = `
+                    <div class="aspect-video relative overflow-hidden bg-coffee-100">
+                        <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-xs font-bold text-coffee-800 shadow-sm">
+                            ${getCategoryBadge(item.category)}
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex justify-between items-start gap-2 mb-2">
+                            <h3 class="font-bold text-lg text-coffee-950 group-hover:text-coffee-600 transition-colors">${item.name}</h3>
+                            <span class="font-extrabold text-lg text-coffee-800 whitespace-nowrap">${item.price} ฿</span>
+                        </div>
+                        <p class="text-xs text-coffee-600 leading-relaxed mb-6 flex-1">${item.desc}</p>
+                        <button onclick="addToCart(${item.id})" class="w-full py-3 bg-coffee-800 group-hover:bg-coffee-700 text-coffee-100 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-colors duration-300">
+                            <i class="fa-solid fa-plus text-xs"></i> เพิ่มลงตะกร้า
+                        </button>
+                    </div>
+                `;
+                menuContainer.appendChild(menuCard);
+            });
+        }
+
+        function getCategoryBadge(category) {
+            switch(category) {
+                case 'coffee': return 'Coffee';
+                case 'non-coffee': return 'Non-Coffee';
+                case 'bakery': return 'Bakery';
+                default: return '';
+            }
+        }
+
+        // Handle Active Filter State
+        function filterMenu(category) {
+            document.querySelectorAll('.menu-tab-btn').forEach(btn => {
+                btn.className = 'menu-tab-btn px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 whitespace-nowrap text-coffee-700 hover:text-coffee-900';
+            });
+
+            const activeBtn = document.getElementById(`btn-${category}`);
+            if (activeBtn) {
+                activeBtn.className = 'menu-tab-btn px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 whitespace-nowrap bg-coffee-800 text-coffee-50 shadow-sm';
+            }
+
+            renderMenu(category);
+        }
+
+        // Cart Interaction Logic
+        function addToCart(id) {
+            const product = MENU_DATA.find(item => item.id === id);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.product.id === id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ product, quantity: 1 });
+            }
+
+            showToast(`เพิ่ม ${product.name} ลงในตะกร้าแล้ว`, 'success');
+            updateCartUI();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.product.id !== id);
+            updateCartUI();
+        }
+
+        function changeQuantity(id, amount) {
+            const item = cart.find(item => item.product.id === id);
+            if (!item) return;
+
+            item.quantity += amount;
+            if (item.quantity <= 0) {
+                removeFromCart(id);
+            } else {
+                updateCartUI();
+            }
+        }
+
+        // Update UI of Cart Items
+        function updateCartUI() {
+            const totalCount = cart.reduce((total, item) => total + item.quantity, 0);
+            
+            if (totalCount > 0) {
+                cartCount.textContent = totalCount;
+                cartCount.classList.remove('hidden');
+                checkoutBtn.disabled = false;
+                checkoutBtn.className = "w-full py-4 bg-coffee-800 hover:bg-coffee-900 text-coffee-100 font-semibold rounded-xl shadow-md hover:shadow-lg transition-all duration-300 text-sm flex items-center justify-center gap-2";
+            } else {
+                cartCount.classList.add('hidden');
+                checkoutBtn.disabled = true;
+                checkoutBtn.className = "w-full py-4 bg-coffee-200 text-coffee-400 font-semibold rounded-xl text-sm flex items-center justify-center gap-2 cursor-not-allowed";
+            }
+
+            cartItemsList.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItemsList.innerHTML = `
+                    <div class="flex flex-col items-center justify-center py-20 text-center">
+                        <div class="w-16 h-16 bg-coffee-100 text-coffee-400 rounded-full flex items-center justify-center mb-4 text-2xl">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </div>
+                        <h4 class="font-bold text-coffee-900 text-sm">ตะกร้าของคุณยังว่างเปล่า</h4>
+                        <p class="text-xs text-coffee-500 mt-1 max-w-xs leading-relaxed">ค้นพบเมนูเครื่องดื่มสูตรเฉพาะและเลือกชิมถ้วยโปรดของคุณได้จากหน้าร้าน</p>
+                    </div>
+                `;
+                cartTotal.textContent = '0 ฿';
+                return;
+            }
+
+            let totalSum = 0;
+
+            cart.forEach(item => {
+                const lineTotal = item.product.price * item.quantity;
+                totalSum += lineTotal;
+
+                const cartItemElement = document.createElement('div');
+                cartItemElement.className = 'flex gap-4 p-4 bg-white rounded-2xl border border-coffee-100 shadow-sm';
+                cartItemElement.innerHTML = `
+                    <div class="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 bg-coffee-100">
+                        <img src="${item.product.img}" alt="${item.product.name}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div class="flex justify-between items-start gap-2">
+                            <h4 class="font-bold text-sm text-coffee-950 line-clamp-1">${item.product.name}</h4>
+                            <button onclick="removeFromCart(${item.product.id})" class="text-coffee-400 hover:text-red-500 transition-colors" aria-label="ลบออกจากตะกร้า">
+                                <i class="fa-solid fa-trash text-xs"></i>
+                            </button>
+                        </div>
+                        <div class="flex justify-between items-center mt-2">
+                            <div class="flex items-center bg-coffee-50 rounded-lg border border-coffee-200">
+                                <button onclick="changeQuantity(${item.product.id}, -1)" class="px-2 py-1 text-coffee-600 hover:text-coffee-950"><i class="fa-solid fa-minus text-[10px]"></i></button>
+                                <span class="px-2 text-xs font-semibold text-coffee-900">${item.quantity}</span>
+                                <button onclick="changeQuantity(${item.product.id}, 1)" class="px-2 py-1 text-coffee-600 hover:text-coffee-950"><i class="fa-solid fa-plus text-[10px]"></i></button>
+                            </div>
+                            <span class="font-bold text-sm text-coffee-900">${lineTotal} ฿</span>
+                        </div>
+                    </div>
+                `;
+                cartItemsList.appendChild(cartItemElement);
+            });
+
+            cartTotal.textContent = `${totalSum} ฿`;
+        }
+
+        // Custom Toast Notification instead of alert()
+        function showToast(message, type = 'success') {
+            toastMessage.textContent = message;
+            
+            if (type === 'success') {
+                toastIcon.className = "fa-solid fa-circle-check text-emerald-400 text-lg";
+            } else {
+                toastIcon.className = "fa-solid fa-circle-exclamation text-amber-500 text-lg";
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Simulate Contact Form Submission
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            showToast('ส่งข้อความติดต่อกลับของคุณเรียบร้อยแล้ว!', 'success');
+            form.reset();
+        }
+
+        // Simulate Newsletter Signup
+        function handleSubscribeSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            showToast('ลงทะเบียนข่าวสารสำเร็จแล้ว ขอบคุณครับ!', 'success');
+            form.reset();
+        }
+
+        // Checkout & Success Modal Flow
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) return;
+            
+            successModal.classList.remove('hidden');
+            setTimeout(() => {
+                successModalBox.classList.remove('scale-95', 'opacity-0');
+                successModalBox.classList.add('scale-100', 'opacity-100');
+            }, 10);
+
+            cart = [];
+            updateCartUI();
+            closeCart();
+        });
+
+        function closeSuccessModal() {
+            successModalBox.classList.remove('scale-100', 'opacity-100');
+            successModalBox.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                successModal.classList.add('hidden');
+            }, 300);
+        }
+    </script>
+</body>
+</html>
